@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Units | Smart Attendance</title>
+    <link rel="stylesheet" href="stdunits.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">SMATT</div>
+
+        <nav class="navigation">
+            <a href="stdhome.html">
+                <i class="fas fa-house"></i> Home
+            </a>
+            <a href="stdattendance.html">
+                <i class="fas fa-clipboard-check"></i> Attendance
+            </a>
+            <a href="stdunits.html" class="active">
+                <i class="fas fa-book"></i> My Units
+            </a>
+        </nav>
+
+        <div class="header-right">
+            <a href="stdnotifications.html" class="notification">
+                <i class="fas fa-bell"></i>
+            </a>
+            <div class="profile">
+                <i class="fas fa-user-circle"></i>
+                <span id="studentName">Student</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <div>
+                <h1>My Units</h1>
+                <p>Manage your academic unit enrolments.</p>
+            </div>
+        </section>
+
+        <section class="summary">
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <div>
+                    <h3 id="enrolledCount">0</h3>
+                    <p>Enrolled Units</p>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon">
+                    <i class="fas fa-list"></i>
+                </div>
+                <div>
+                    <h3 id="availableCount">0</h3>
+                    <p>Available Units</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="units-section">
+
+            <div class="section-heading">
+                <h2>My Enrolled Units</h2>
+            </div>
+
+            <div id="enrolledUnits" class="units-grid">
+                <p class="loading">Loading enrolled units...</p>
+            </div>
+
+        </section>
+
+        <section class="units-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Available Units</h2>
+                    <p>Select units to add to your enrolment.</p>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                    type="text"
+                    id="unitSearch"
+                    placeholder="Search by unit code or unit name..."
+                >
+            </div>
+
+            <div id="availableUnits" class="units-grid">
+                <p class="loading">Loading available units...</p>
+            </div>
+
+        </section>
+
+        <p id="message" class="message"></p>
+
+    </main>
+
+    <script src="../student-auth.js"></script>
+    <script src="stdunits.js"></script>
+
+</body>
+</html>

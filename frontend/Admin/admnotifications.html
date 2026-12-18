@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Notifications</title>
+    <link rel="stylesheet" href="admnotifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+        <a href="admhome.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="admstudents.html"><i class="fa-solid fa-users"></i> Students</a>
+        <a href="admlecturers.html"><i class="fa-solid fa-chalkboard-user"></i> Lecturers</a>
+        <a href="admunits.html"><i class="fa-solid fa-book"></i> Units</a>
+        <a href="admtimetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+    </nav>
+
+    <div class="top-right">
+
+        <a href="admnotifications.html" class="notification active">
+            <i class="fa-solid fa-bell"></i>
+            <span id="notificationBadge">0</span>
+        </a>
+
+        <div class="admin-profile" id="adminProfile">
+
+            <div class="profile-info">
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>Admin Name</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i>
+                    Profile
+                </a>
+
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <a href="../login/login.html" class="logout-link" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+
+        <div>
+            <p class="date" id="todayDate"></p>
+
+            <h1>Notifications</h1>
+
+            <p>
+                Stay updated with important system activities and alerts.
+            </p>
+        </div>
+
+        <button class="mark-all-btn" id="markAllRead">
+            <i class="fa-solid fa-check-double"></i>
+            Mark All as Read
+        </button>
+
+    </section>
+
+    <section class="notification-summary">
+
+        <div class="summary-item">
+
+            <div class="summary-icon blue">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+
+            <div>
+                <span>Total Notifications</span>
+                <strong id="totalCount">0</strong>
+            </div>
+
+        </div>
+
+        <div class="summary-item">
+
+            <div class="summary-icon red">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div>
+                <span>Unread</span>
+                <strong id="unreadCount">0</strong>
+            </div>
+
+        </div>
+
+        <div class="summary-item">
+
+            <div class="summary-icon green">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <span>System Status</span>
+                <strong>Normal</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="notification-card">
+
+        <div class="filter-bar">
+
+            <div class="filter-title">
+                <h2>Recent Notifications</h2>
+                <p>Latest updates from the system</p>
+            </div>
+
+            <select id="notificationFilter">
+                <option value="all">All Notifications</option>
+                <option value="unread">Unread</option>
+                <option value="students">Students</option>
+                <option value="attendance">Attendance</option>
+                <option value="system">System</option>
+                <option value="timetable">Timetable</option>
+            </select>
+
+        </div>
+
+        <div class="notification-list" id="notificationList"></div>
+
+        <div class="empty-state" id="emptyState">
+
+            <i class="fa-regular fa-bell-slash"></i>
+
+            <h3>No notifications found</h3>
+
+            <p>
+                There are no notifications matching your current filter.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="logout.js"></script>
+<script src="admnotifications.js"></script>
+<script src="../admin-auth.js"></script>
+
+</body>
+</html>

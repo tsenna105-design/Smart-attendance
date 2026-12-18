@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Timetable</title>
+    <link rel="stylesheet" href="admtimetable.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+        <a href="admhome.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="admstudents.html"><i class="fa-solid fa-users"></i> Students</a>
+        <a href="admlecturers.html"><i class="fa-solid fa-chalkboard-user"></i> Lecturers</a>
+        <a href="admunits.html"><i class="fa-solid fa-book"></i> Units</a>
+        <a href="admtimetable.html" class="active">
+            <i class="fa-solid fa-calendar-days"></i> Timetable
+        </a>
+    </nav>
+
+    <div class="top-right">
+
+        <a href="admnotifications.html" class="notification">
+            <i class="fa-solid fa-bell"></i>
+            <span>33</span>
+        </a>
+
+        <div class="admin-profile" id="adminProfile">
+
+            <div class="profile-info">
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>Admin Name</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i> Profile
+                </a>
+
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <a href="../login/login.html"
+                   class="logout-link"
+                   onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+
+        <div>
+            <p class="date" id="todayDate"></p>
+
+            <h1>Timetable</h1>
+
+            <p>
+                Manage class schedules, venues and teaching sessions.
+            </p>
+        </div>
+
+        <button class="primary-btn" id="createTimetableBtn">
+            <i class="fa-solid fa-calendar-plus"></i>
+            Create Timetable
+        </button>
+
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+
+            <div>
+                <span>Total Sessions</span>
+                <h2 id="totalSessions">0</h2>
+                <small>This semester</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="fa-solid fa-door-open"></i>
+            </div>
+
+            <div>
+                <span>Active Venues</span>
+                <h2>—</h2>
+                <small>Available venues</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+
+            <div>
+                <span>Lecturers Scheduled</span>
+                <h2>—</h2>
+                <small>Teaching staff</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <span>Today's Sessions</span>
+                <h2>—</h2>
+                <small>Scheduled today</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="card timetable-card">
+
+        <div class="card-header">
+
+            <div>
+                <h2>Weekly Timetable</h2>
+
+                <p>
+                    Current semester class schedule.
+                </p>
+            </div>
+
+            <div class="week-controls">
+
+                <button id="previousWeek">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <strong id="weekLabel"></strong>
+
+                <button id="nextWeek">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="filters">
+
+            <select id="departmentFilter">
+
+                <option value="all">
+                    All Departments
+                </option>
+
+                <option value="computer-science">
+                    Computer Science
+                </option>
+
+                <option value="information-technology">
+                    Information Technology
+                </option>
+
+                <option value="mathematics">
+                    Mathematics
+                </option>
+
+                <option value="business">
+                    Business
+                </option>
+
+                <option value="education">
+                    Education
+                </option>
+
+            </select>
+
+            <select id="dayFilter">
+
+                <option value="all">
+                    All Days
+                </option>
+
+                <option value="monday">
+                    Monday
+                </option>
+
+                <option value="tuesday">
+                    Tuesday
+                </option>
+
+                <option value="wednesday">
+                    Wednesday
+                </option>
+
+                <option value="thursday">
+                    Thursday
+                </option>
+
+                <option value="friday">
+                    Friday
+                </option>
+
+                <option value="saturday">
+                    Saturday
+                </option>
+
+                <option value="sunday">
+                    Sunday
+                </option>
+
+            </select>
+
+            <select id="venueFilter">
+
+                <option value="all">
+                    All Venues
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="table-container">
+
+            <table id="timetableTable">
+
+                <thead>
+
+                    <tr>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Unit</th>
+                        <th>Lecturer</th>
+                        <th>Venue</th>
+                        <th>Students</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="timetableTableBody"></tbody>
+
+            </table>
+
+            <div class="empty-state" id="emptyState">
+
+                <i class="fa-solid fa-calendar-xmark"></i>
+
+                <h3>
+                    No timetable sessions found
+                </h3>
+
+                <p>
+                    Try changing your filter options.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pagination">
+
+            <span id="sessionCount">
+                Showing 0 of 0 sessions
+            </span>
+
+            <div class="pagination-buttons">
+
+                <button disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <button class="current">
+                    1
+                </button>
+
+                <button disabled>
+                    2
+                </button>
+
+                <button disabled>
+                    3
+                </button>
+
+                <button disabled>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="logout.js"></script>
+<script src="admtimetable.js"></script>
+<script src="../admin-auth.js"></script>
+
+</body>
+</html>

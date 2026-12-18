@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Students</title>
+    <link rel="stylesheet" href="admstudents.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+        <a href="admhome.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="admstudents.html" class="active">
+            <i class="fa-solid fa-users"></i>
+            Students
+        </a>
+
+        <a href="admlecturers.html">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            Lecturers
+        </a>
+
+        <a href="admunits.html">
+            <i class="fa-solid fa-book"></i>
+            Units
+        </a>
+
+        <a href="admtimetable.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            Timetable
+        </a>
+    </nav>
+
+    <div class="top-right">
+
+        <a href="admnotifications.html" class="notification">
+            <i class="fa-solid fa-bell"></i>
+            <span>33</span>
+        </a>
+
+        <div class="admin-profile" id="adminProfile">
+
+            <div class="profile-info">
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <small>Administrator</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i>
+                    Profile
+                </a>
+
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <a href="../login/login.html" class="logout-link" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+
+        <div>
+            <p class="date" id="todayDate"></p>
+
+            <h1>Students</h1>
+
+            <p>
+                Manage registered students and monitor their attendance.
+            </p>
+        </div>
+
+        
+
+    </section>
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="summary-icon blue">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+                <span>Total Students</span>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon green">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+
+            <div>
+                <span>Good Attendance</span>
+                <h2>—</h2>
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon orange">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <div>
+                <span>Below 80%</span>
+                <h2>—</h2>
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon purple">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <span>Exam Eligible</span>
+                <h2>—</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="student-section">
+
+        <div class="section-top">
+
+            <div>
+                <h2>Student Records</h2>
+
+                <p>
+                    View and manage all registered students.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="filters">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="Search by name or registration number"
+                >
+
+            </div>
+
+            <select id="courseFilter">
+
+                <option value="all">
+                    All Courses
+                </option>
+
+                <option value="computer-science">
+                    Computer Science
+                </option>
+
+                <option value="information-technology">
+                    Information Technology
+                </option>
+
+                <option value="business">
+                    Business
+                </option>
+
+                <option value="education">
+                    Education
+                </option>
+
+            </select>
+
+            <select id="attendanceFilter">
+
+                <option value="all">
+                    All Attendance
+                </option>
+
+                <option value="good">
+                    80% and above
+                </option>
+
+                <option value="warning">
+                    70% - 79%
+                </option>
+
+                <option value="critical">
+                    Below 70%
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Registration No.</th>
+                        <th>Course</th>
+                        <th>Year</th>
+                        <th>Attendance</th>
+                        <th>Exam Card</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTable"></tbody>
+
+            </table>
+
+            <div class="empty-state" id="emptyState">
+
+                <i class="fa-solid fa-user-slash"></i>
+
+                <h3>No students found</h3>
+
+                <p>
+                    There are currently no students matching your search or filters.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="table-footer">
+
+            <span>
+                Showing 0 of 0 students
+            </span>
+
+            <div class="pagination">
+
+                <button disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <button class="current">
+                    1
+                </button>
+
+                <button disabled>
+                    2
+                </button>
+
+                <button disabled>
+                    3
+                </button>
+
+                <button disabled>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="logout.js"></script>
+<script src="admstudents.js"></script>
+<script src="../admin-auth.js"></script>
+
+</body>
+</html>

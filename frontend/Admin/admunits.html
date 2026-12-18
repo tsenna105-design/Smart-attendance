@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Units</title>
+    <link rel="stylesheet" href="admunits.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">SMATT</div>
+
+
+<nav class="nav-links">
+    <a href="admhome.html"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="admstudents.html"><i class="fa-solid fa-users"></i> Students</a>
+    <a href="admlecturers.html"><i class="fa-solid fa-chalkboard-user"></i> Lecturers</a>
+    <a href="admunits.html" class="active"><i class="fa-solid fa-book"></i> Units</a>
+    <a href="admtimetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+</nav>
+
+<div class="top-right">
+    <a href="admnotifications.html" class="notification">
+        <i class="fa-solid fa-bell"></i>
+        <span>33</span>
+    </a>
+
+    <div class="admin-profile" id="adminProfile">
+        <div class="profile-info">
+            <div class="profile-avatar">A</div>
+            <div>
+                <strong>Admin Name</strong>
+                <small>Administrator</small>
+            </div>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <div class="profile-dropdown" id="profileDropdown">
+            <a href="admprofile.html"><i class="fa-solid fa-user"></i> Profile</a>
+            <a href="admsettings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+            <div class="dropdown-divider"></div>
+            <a href="../login/login.html" class="logout-link" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+</div>
+```
+
+</header>
+
+<main class="container">
+
+<section class="page-header">
+    <div>
+        <p class="date" id="todayDate"></p>
+        <h1>Units</h1>
+        <p>Manage academic units, lecturers and student enrollment.</p>
+    </div>
+
+   
+</section>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fa-solid fa-book"></i>
+        </div>
+        <div>
+            <span>Total Units</span>
+            <h2 id="totalUnits">0</h2>
+            <small>Registered units</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+            <span>Active Units</span>
+            <h2>—</h2>
+            <small>Currently running</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div>
+            <span>Enrolled Students</span>
+            <h2>—</h2>
+            <small>Across all units</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div>
+            <span>Assigned Lecturers</span>
+            <h2>—</h2>
+            <small>Teaching staff</small>
+        </div>
+    </div>
+
+</section>
+
+<section class="card units-card">
+
+    <div class="card-header">
+        <div>
+            <h2>Unit Records</h2>
+            <p>View and manage academic unit information.</p>
+        </div>
+    </div>
+
+    <div class="filters">
+
+        <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="unitSearch" placeholder="Search unit name or code...">
+        </div>
+
+        <select id="departmentFilter">
+            <option value="all">All Departments</option>
+            <option value="computer-science">Computer Science</option>
+            <option value="information-technology">Information Technology</option>
+            <option value="mathematics">Mathematics</option>
+            <option value="business">Business</option>
+            <option value="education">Education</option>
+        </select>
+
+        <select id="statusFilter">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+
+    </div>
+
+    <div class="table-container">
+
+        <table id="unitTable">
+
+            <thead>
+                <tr>
+                    <th>Unit</th>
+                    <th>Unit Code</th>
+                    <th>Department</th>
+                    <th>Lecturer</th>
+                    <th>Students</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="unitTableBody"></tbody>
+
+        </table>
+
+        <div class="empty-state" id="emptyState">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>No units found</h3>
+            <p>Try changing your search or filter options.</p>
+        </div>
+
+    </div>
+
+    <div class="pagination">
+        <span id="unitCount">Showing 0 of 0 units</span>
+
+        <div class="pagination-buttons">
+            <button disabled>
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="current">1</button>
+            <button disabled>2</button>
+            <button disabled>3</button>
+            <button disabled>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+</section>
+```
+
+</main>
+
+<script src="logout.js"></script>
+
+<script src="admunits.js"></script>
+
+<script src="../admin-auth.js"></script>
+
+</body>
+</html>

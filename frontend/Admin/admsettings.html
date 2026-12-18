@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings</title>
+    <link rel="stylesheet" href="admsettings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+        <a href="admhome.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="admstudents.html"><i class="fa-solid fa-users"></i> Students</a>
+        <a href="admlecturers.html"><i class="fa-solid fa-chalkboard-user"></i> Lecturers</a>
+        <a href="admunits.html"><i class="fa-solid fa-book"></i> Units</a>
+        <a href="admtimetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+    </nav>
+
+    <div class="top-right">
+        <a href="admnotifications.html" class="notification">
+    <i class="fa-solid fa-bell"></i>
+    <span>33</span>
+</a>
+
+        <div class="admin-profile" id="adminProfile">
+            <div class="profile-info">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Admin Name</strong>
+                    <small>Administrator</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i> Profile
+                </a>
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="../login/login.html" class="logout-link" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+        <div>
+            <p class="date" id="todayDate"></p>
+            <h1>Admin Settings</h1>
+            <p>Manage your account security and profile appearance.</p>
+        </div>
+    </section>
+
+    <section class="settings-layout">
+
+        <div class="card profile-photo-card">
+            <div class="card-header">
+                <div>
+                    <h2>Profile Photo</h2>
+                    <p>Update the photo shown on your account.</p>
+                </div>
+                <i class="fa-solid fa-camera header-icon"></i>
+            </div>
+
+            <div class="photo-section">
+                <div class="photo-preview" id="photoPreview">A</div>
+
+                <div class="photo-info">
+                    <h3>Admin Name</h3>
+                    <p>Administrator</p>
+
+                    <label for="photoInput" class="secondary-btn">
+                        <i class="fa-solid fa-upload"></i>
+                        Choose Photo
+                    </label>
+
+                    <input type="file" id="photoInput" accept="image/*">
+
+                    <small>Use JPG, PNG or WEBP. Recommended size: 300 × 300 px.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card password-card">
+            <div class="card-header">
+                <div>
+                    <h2>Change Password</h2>
+                    <p>Keep your administrator account secure.</p>
+                </div>
+                <i class="fa-solid fa-lock header-icon"></i>
+            </div>
+
+            <form id="passwordForm">
+
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <div class="password-input">
+                        <input type="password" id="currentPassword" required>
+                        <button type="button" class="toggle-password" data-target="currentPassword">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <div class="password-input">
+                        <input type="password" id="newPassword" required>
+                        <button type="button" class="toggle-password" data-target="newPassword">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <div class="password-input">
+                        <input type="password" id="confirmPassword" required>
+                        <button type="button" class="toggle-password" data-target="confirmPassword">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="password-requirements">
+                    <p>Password should contain:</p>
+                    <span><i class="fa-solid fa-circle-check"></i> At least 8 characters</span>
+                    <span><i class="fa-solid fa-circle-check"></i> At least one number</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Uppercase and lowercase letters</span>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    <i class="fa-solid fa-key"></i>
+                    Update Password
+                </button>
+
+                <p class="form-message" id="formMessage"></p>
+
+            </form>
+        </div>
+
+    </section>
+
+    <section class="card account-card">
+        <div class="card-header">
+            <div>
+                <h2>Account Information</h2>
+                <p>Official account details cannot be changed here.</p>
+            </div>
+            <i class="fa-solid fa-circle-info header-icon"></i>
+        </div>
+
+        <div class="account-grid">
+
+            <div class="account-item">
+                <span>Full Name</span>
+                <strong>Admin Name</strong>
+            </div>
+
+            <div class="account-item">
+                <span>Identity Number</span>
+                <strong>ADM/001</strong>
+            </div>
+
+            <div class="account-item">
+                <span>Email Address</span>
+                <strong>admin@example.com</strong>
+            </div>
+
+            <div class="account-item">
+                <span>Role</span>
+                <strong>Administrator</strong>
+            </div>
+
+        </div>
+
+        <div class="notice">
+            <i class="fa-solid fa-shield-halved"></i>
+            <p>For security reasons, official identity information is managed by the institution and cannot be edited from this page.</p>
+        </div>
+    </section>
+
+</main>
+
+<script src="logout.js"></script>
+    <script src="admsettings.js"></script>
+    <script src="../admin-auth.js"></script>
+</body>
+</html>

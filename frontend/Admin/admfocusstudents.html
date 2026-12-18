@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Needing Attention</title>
+    <link rel="stylesheet" href="admfocusstudents.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+        <a href="admhome.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="admstudents.html" class="active"><i class="fa-solid fa-users"></i> Students</a>
+        <a href="admlecturers.html"><i class="fa-solid fa-chalkboard-user"></i> Lecturers</a>
+        <a href="admunits.html"><i class="fa-solid fa-book"></i> Units</a>
+        <a href="admtimetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+    </nav>
+
+    <div class="top-right">
+        <a href="admnotifications.html" class="notification">
+            <i class="fa-solid fa-bell"></i>
+            <span>33</span>
+        </a>
+
+        <div class="admin-profile" id="adminProfile">
+            <div class="profile-info">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Admin Name</strong>
+                    <small>Administrator</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i> Profile
+                </a>
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="../login/login.html" class="logout-link" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+        <div>
+            <p class="date" id="todayDate"></p>
+            <h1>Students Needing Attention</h1>
+            <p>Students currently below the 80% attendance requirement.</p>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon red">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <span>Below 80%</span>
+                <h2>126</h2>
+                <small>Students needing attention</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <div>
+                <span>Critical</span>
+                <h2>42</h2>
+                <small>Below 70%</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-user-clock"></i>
+            </div>
+            <div>
+                <span>Warning</span>
+                <h2>84</h2>
+                <small>Between 70% and 79%</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <span>Exam Eligible</span>
+                <h2>1,122</h2>
+                <small>Students at 80% or above</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+
+        <div class="card-header">
+            <div>
+                <h2>Attendance Concerns</h2>
+                <p>Review students whose attendance may affect exam eligibility.</p>
+            </div>
+
+            <button class="report-btn" id="reportBtn">
+                <i class="fa-solid fa-file-export"></i>
+                Generate Report
+            </button>
+        </div>
+
+        <div class="filters">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="studentSearch" placeholder="Search student or registration number">
+            </div>
+
+            <select id="courseFilter">
+                <option value="all">All Courses</option>
+                <option value="computer-science">Computer Science</option>
+                <option value="information-technology">Information Technology</option>
+                <option value="business">Business</option>
+                <option value="education">Education</option>
+            </select>
+
+            <select id="attendanceFilter">
+                <option value="all">All Levels</option>
+                <option value="critical">Critical Below 70%</option>
+                <option value="warning">Warning 70% - 79%</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Registration No.</th>
+                        <th>Course</th>
+                        <th>Year</th>
+                        <th>Attendance</th>
+                        <th>Exam Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr data-course="computer-science" data-level="critical">
+                        <td>
+                            <div class="student-name">
+                                <div class="avatar">JM</div>
+                                <strong>John Mwangi</strong>
+                            </div>
+                        </td>
+                        <td>CS/2024/014</td>
+                        <td>Computer Science</td>
+                        <td>2</td>
+                        <td><span class="attendance danger">68%</span></td>
+                        <td><span class="status danger">Not Eligible</span></td>
+                        <td><button class="view-btn" data-student="John Mwangi">View</button></td>
+                    </tr>
+
+                    <tr data-course="computer-science" data-level="warning">
+                        <td>
+                            <div class="student-name">
+                                <div class="avatar">AN</div>
+                                <strong>Ann Njeri</strong>
+                            </div>
+                        </td>
+                        <td>CS/2024/031</td>
+                        <td>Computer Science</td>
+                        <td>2</td>
+                        <td><span class="attendance warning">74%</span></td>
+                        <td><span class="status warning">At Risk</span></td>
+                        <td><button class="view-btn" data-student="Ann Njeri">View</button></td>
+                    </tr>
+
+                    <tr data-course="information-technology" data-level="warning">
+                        <td>
+                            <div class="student-name">
+                                <div class="avatar">DO</div>
+                                <strong>David Otieno</strong>
+                            </div>
+                        </td>
+                        <td>IT/2024/019</td>
+                        <td>Information Technology</td>
+                        <td>2</td>
+                        <td><span class="attendance warning">77%</span></td>
+                        <td><span class="status warning">At Risk</span></td>
+                        <td><button class="view-btn" data-student="David Otieno">View</button></td>
+                    </tr>
+
+                    <tr data-course="business" data-level="critical">
+                        <td>
+                            <div class="student-name">
+                                <div class="avatar">SK</div>
+                                <strong>Sarah Kamau</strong>
+                            </div>
+                        </td>
+                        <td>BBM/2024/031</td>
+                        <td>Business</td>
+                        <td>2</td>
+                        <td><span class="attendance danger">68%</span></td>
+                        <td><span class="status danger">Not Eligible</span></td>
+                        <td><button class="view-btn" data-student="Sarah Kamau">View</button></td>
+                    </tr>
+
+                    <tr data-course="education" data-level="warning">
+                        <td>
+                            <div class="student-name">
+                                <div class="avatar">BK</div>
+                                <strong>Brian Kiptoo</strong>
+                            </div>
+                        </td>
+                        <td>EDU/2024/045</td>
+                        <td>Education</td>
+                        <td>2</td>
+                        <td><span class="attendance warning">79%</span></td>
+                        <td><span class="status warning">At Risk</span></td>
+                        <td><button class="view-btn" data-student="Brian Kiptoo">View</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <i class="fa-solid fa-user-check"></i>
+            <h3>No students found</h3>
+            <p>No students match the selected filters.</p>
+        </div>
+
+        <div class="pagination">
+            <span>Showing 1–5 of 126 students</span>
+
+            <div>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="info-card">
+        <div class="info-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div>
+            <h3>Attendance Requirement</h3>
+            <p>
+                Students must maintain at least <strong>80%</strong> attendance
+                to qualify for an examination card. Students below this requirement
+                should be reviewed and monitored.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<script src="logout.js"></script>
+    <script src="admfocusstudents.js"></script>
+    <script src="../admin-auth.js"></script>
+</body>
+</html>

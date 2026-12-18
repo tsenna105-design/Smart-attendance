@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <div class="login-header">
+
+                <div class="logo">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.MQ7Y14szo_0cGXvpjXF8FAHaGC?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="" width="100" height="100">
+                </div>
+
+                <h1>Smart Attendance</h1>
+
+                <p>Sign in to access your account</p>
+
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="role">Login As</label>
+
+                    <div class="select-wrapper">
+
+                        <i class="fas fa-user-tag"></i>
+
+                        <select id="role" required>
+
+                            <option value="" selected disabled>
+                                Select your role
+                            </option>
+
+                            <option value="student">
+                                Student
+                            </option>
+
+                            <option value="lecturer">
+                                Lecturer
+                            </option>
+
+                            <option value="admin">
+                                Administrator
+                            </option>
+
+                        </select>
+
+                        <i class="fas fa-chevron-down select-arrow"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="userId" id="userIdLabel">
+                        Identification Number
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fas fa-id-card"></i>
+
+                        <input
+                            type="text"
+                            id="userId"
+                            placeholder="Enter your identification number"
+                            autocomplete="username"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fas fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="showPassword"
+                            aria-label="Show password">
+
+                            <i class="fas fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="login-options">
+
+                    <label class="remember-me">
+
+                        <input type="checkbox" id="rememberMe">
+
+                        <span>Remember me</span>
+
+                    </label>
+
+                    <a href="forgot-password.html">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+
+                    <span>Sign In</span>
+
+                    <i class="fas fa-arrow-right"></i>
+
+                </button>
+
+                <p class="login-message" id="loginMessage"></p>
+
+            </form>
+
+        </div>
+
+        <div class="login-footer">
+
+        </div>
+
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>

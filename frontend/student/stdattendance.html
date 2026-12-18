@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance</title>
+
+    <link rel="stylesheet" href="stdattendance.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>SMATT</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="stdhome.html">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="stdattendance.html" class="active">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+            </nav>
+
+            <div class="header-right">
+
+                <a href="stdnotifications.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </a>
+
+                <div class="student-profile" id="studentProfile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <h4>Loading...</h4>
+                        <p>Loading...</p>
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <a href="stdprofile.html">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+
+                        <a href="stdnotifications.html">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="../login/login.html"
+                            class="logout-link"
+                            onclick="logout()">
+                            Logout
+                            <i class="fas fa-right-from-bracket"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <div>
+                    <h1>My Attendance</h1>
+                    <p>View your attendance records for all registered units.</p>
+                </div>
+
+                <div class="date">
+
+                    <i class="fas fa-calendar-day"></i>
+
+                    <span id="todayDate">
+                        Today's Date
+                    </span>
+
+                </div>
+
+            </section>
+
+            <section class="summary-cards">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+
+                    <div>
+                        <span>Overall Attendance</span>
+                        <strong id="overallAttendance">0%</strong>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Classes Attended</span>
+                        <strong id="classesPresent">0</strong>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-calendar-xmark"></i>
+                    </div>
+
+                    <div>
+                        <span>Classes Missed</span>
+                        <strong id="classesAbsent">0</strong>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Exam Card Status</span>
+                        <strong
+                            id="examCardStatus"
+                            class="status-good">
+                            Loading...
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="attendance-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Unit Attendance</h2>
+
+                        <p>
+                            Attendance records for your registered units.
+                        </p>
+
+                    </div>
+
+                    <div class="filter-box">
+
+                        <i class="fas fa-filter"></i>
+
+                        <select id="unitFilter">
+
+                            <option value="all">
+                                All Units
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="attendance-table">
+
+                    <div class="table-header">
+
+                        <span>Unit</span>
+                        <span>Lectures</span>
+                        <span>Present</span>
+                        <span>Absent</span>
+                        <span>Attendance</span>
+                        <span>Status</span>
+
+                    </div>
+
+                    <div id="attendanceRows">
+
+                        <div class="table-row">
+
+                            <span>
+                                Loading attendance...
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="requirement-card">
+
+                <div class="requirement-icon">
+
+                    <i class="fas fa-circle-info"></i>
+
+                </div>
+
+                <div class="requirement-content">
+
+                    <h3>Exam Card Requirement</h3>
+
+                    <p>
+                        Students need at least 80% attendance to
+                        qualify for an exam card.
+                        Your current overall attendance is
+                        <strong id="requirementText">
+                            0%
+                        </strong>.
+                    </p>
+
+                </div>
+
+                <div class="requirement-status">
+
+                    <strong id="requirementPercentage">
+                        0%
+                    </strong>
+
+                    <span id="requirementStatus">
+                        Loading...
+                    </span>
+
+                </div>
+
+            </section>
+
+            <section class="attendance-note">
+
+                <i class="fas fa-clock"></i>
+
+                <p>
+                    Attendance records are updated after each class
+                    when the attendance capture period has been completed.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="stdattendance.js"></script>
+    <script src="logout.js"></script>
+    <script src="../student-auth.js"></script>
+
+</body>
+
+</html>

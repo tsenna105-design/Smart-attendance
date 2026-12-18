@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile</title>
+
+    <link rel="stylesheet" href="stdprofile.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>LOGO</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="stdhome.html">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="stdattendance.html">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+            </nav>
+
+            <div class="header-right">
+
+                <a href="stdnotifications.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </a>
+
+                <div class="student-profile" id="studentProfile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <h4 id="profileName">Loading...</h4>
+                        <p id="profileRegistration">Loading...</p>
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <a href="stdprofile.html">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+
+                        <a href="stdnotifications.html">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="../login/login.html" class="logout-link" onclick="logout()">
+                            <i class="fas fa-right-from-bracket"></i>
+                            Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <div>
+                    <h1>My Profile</h1>
+                    <p>View your student information and academic details.</p>
+                </div>
+
+                <div class="date">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="todayDate">Today's Date</span>
+                </div>
+
+            </section>
+
+            <section class="profile-card">
+
+                <div class="profile-top">
+
+                    <div class="large-profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-name">
+
+                        <h2 id="studentName">Tom </h2>
+
+                        <p>
+                            <i class="fas fa-id-card"></i>
+                            <span id="studentRegistration">IN13/00077/25</span>
+                        </p>
+
+                        <span class="student-status">
+                            Active Student
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <div class="details-section">
+
+                    <h3>
+                        <i class="fas fa-user-graduate"></i>
+                        Student Information
+                    </h3>
+
+                    <div class="details-grid">
+
+                        <div class="detail-item">
+                            <span>Full Name</span>
+                            <strong id="fullName">Tom Senna</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Registration Number</span>
+                            <strong id="registrationNumber">IN13/00077/25</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Course</span>
+                            <strong id="course">Computer Science</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Department</span>
+                            <strong id="department">Computer Science</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Year of Study</span>
+                            <strong id="yearOfStudy">Year 2</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span>Semester</span>
+                            <strong id="semester">Semester 1</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <div class="details-section">
+
+                    <h3>
+                        <i class="fas fa-chart-line"></i>
+                        Academic Overview
+                    </h3>
+
+                    <div class="overview-grid">
+
+                        <div class="overview-item">
+
+                            <div class="overview-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+
+                            <div>
+                                <span>Registered Units</span>
+                                <strong id="registeredUnits">0</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="overview-item">
+
+                            <div class="overview-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+
+                            <div>
+                                <span>Overall Attendance</span>
+                                <strong id="overallAttendance">0%</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="overview-item">
+
+                            <div class="overview-icon">
+                                <i class="fas fa-circle-check"></i>
+                            </div>
+
+                            <div>
+                                <span>Exam Card Status</span>
+                                <strong id="examCardStatus" class="eligible">Checking...</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-note">
+
+                    <i class="fas fa-circle-info"></i>
+
+                    <p>
+                        Your official student information is managed by the administration.
+                        Contact the administration if any of your details need to be corrected.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="stdprofile.js"></script>
+    <script src="logout.js"></script>
+    <script src="../student-auth.js"></script>
+
+</body>
+
+</html>

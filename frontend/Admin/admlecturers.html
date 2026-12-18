@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Lecturers</title>
+    <link rel="stylesheet" href="admlecturers.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+
+        <a href="admhome.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="admstudents.html">
+            <i class="fa-solid fa-users"></i>
+            Students
+        </a>
+
+        <a href="admlecturers.html" class="active">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            Lecturers
+        </a>
+
+        <a href="admunits.html">
+            <i class="fa-solid fa-book"></i>
+            Units
+        </a>
+
+        <a href="admtimetable.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            Timetable
+        </a>
+
+    </nav>
+
+    <div class="top-right">
+
+        <a href="admnotifications.html" class="notification">
+            <i class="fa-solid fa-bell"></i>
+            <span>33</span>
+        </a>
+
+        <div class="admin-profile" id="adminProfile">
+
+            <div class="profile-info">
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <small>Administrator</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i>
+                    Profile
+                </a>
+
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <a href="../login/login.html" class="logout-link" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+
+        <div>
+
+            <p class="date" id="todayDate"></p>
+
+            <h1>Lecturers</h1>
+
+            <p>
+                Manage lecturers and their assigned teaching units.
+            </p>
+
+        </div>
+
+        <button class="primary-btn" id="addLecturerBtn">
+
+            <i class="fa-solid fa-user-plus"></i>
+            Add Lecturer
+
+        </button>
+
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+
+            <div>
+                <span>Total Lecturers</span>
+                <h2 id="totalLecturers">0</h2>
+                <small>Registered lecturers</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+
+            <div>
+                <span>Active</span>
+                <h2>—</h2>
+                <small>Currently teaching</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-user-clock"></i>
+            </div>
+
+            <div>
+                <span>On Leave</span>
+                <h2>—</h2>
+                <small>Currently on leave</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <div>
+                <span>Units Assigned</span>
+                <h2>—</h2>
+                <small>Active teaching units</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="card lecturers-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h2>Lecturer Records</h2>
+
+                <p>
+                    View and manage lecturer information.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="filters">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-search"></i>
+
+                <input
+                    type="text"
+                    id="lecturerSearch"
+                    placeholder="Search lecturer or employee number..."
+                >
+
+            </div>
+
+            <select id="departmentFilter">
+
+                <option value="all">
+                    All Departments
+                </option>
+
+                <option value="computer-science">
+                    Computer Science
+                </option>
+
+                <option value="information-technology">
+                    Information Technology
+                </option>
+
+                <option value="mathematics">
+                    Mathematics
+                </option>
+
+                <option value="business">
+                    Business
+                </option>
+
+                <option value="education">
+                    Education
+                </option>
+
+            </select>
+
+            <select id="statusFilter">
+
+                <option value="all">
+                    All Status
+                </option>
+
+                <option value="active">
+                    Active
+                </option>
+
+                <option value="leave">
+                    On Leave
+                </option>
+
+                <option value="inactive">
+                    Inactive
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="table-container">
+
+            <table id="lecturerTable">
+
+                <thead>
+
+                    <tr>
+                        <th>Lecturer</th>
+                        <th>Employee No.</th>
+                        <th>Department</th>
+                        <th>Assigned Units</th>
+                        <th>Students</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="lecturerTableBody"></tbody>
+
+            </table>
+
+            <div class="empty-state" id="emptyState">
+
+                <i class="fa-solid fa-user-slash"></i>
+
+                <h3>No lecturers found</h3>
+
+                <p>
+                    There are currently no lecturers matching your search or filters.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pagination">
+
+            <span id="lecturerCount">
+                Showing 0 of 0 lecturers
+            </span>
+
+            <div class="pagination-buttons">
+
+                <button disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <button class="current">
+                    1
+                </button>
+
+                <button disabled>
+                    2
+                </button>
+
+                <button disabled>
+                    3
+                </button>
+
+                <button disabled>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="logout.js"></script>
+<script src="admlecturers.js"></script>
+<script src="../admin-auth.js"></script>
+
+</body>
+</html>

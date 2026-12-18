@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Account</title>
+
+    <link rel="stylesheet" href="verify-code.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="verification-container">
+
+        <div class="verification-card">
+
+            <div class="verification-header">
+
+                <div class="logo">
+                    <i class="fas fa-envelope"></i>
+                </div>
+
+                <h1>Verify Your Account</h1>
+
+                <p>
+                    Confirm your registered email address to receive a verification code.
+                </p>
+
+            </div>
+
+            <form id="verificationForm">
+
+                <div class="form-group">
+
+                    <label for="recoveryEmail">Registered Email Address</label>
+
+                    <input
+                        type="email"
+                        id="recoveryEmail"
+                        class="email-input"
+                        placeholder="Enter your registered email"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <button type="button" class="verify-btn" id="sendCode">
+
+                    <span>Send Verification Code</span>
+
+                    <i class="fas fa-paper-plane"></i>
+
+                </button>
+
+                <div class="phone-info">
+
+                    <i class="fas fa-envelope"></i>
+
+                    <div>
+                        <strong>Verification Code</strong>
+
+                        <p id="phoneMessage">
+                            Enter your email above and request a verification code.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="verificationCode">Enter Verification Code</label>
+
+                    <input
+                        type="text"
+                        id="verificationCode"
+                        class="verification-input"
+                        maxlength="6"
+                        inputmode="numeric"
+                        placeholder="000000"
+                        autocomplete="one-time-code"
+                        disabled
+                        required>
+
+                </div>
+
+                <div class="code-actions">
+
+                    <span>Didn't receive the code?</span>
+
+                    <button type="button" id="resendCode" disabled>
+                        Resend Code
+                    </button>
+
+                </div>
+
+                <p class="timer" id="timer">
+                    Code expires in 05:00
+                </p>
+
+                <button type="submit" class="verify-btn" id="verifyButton" disabled>
+
+                    <span>Verify Code</span>
+
+                    <i class="fas fa-check"></i>
+
+                </button>
+
+                <p class="form-message" id="formMessage"></p>
+
+            </form>
+
+            <a href="forgot-password.html" class="back-link">
+
+                <i class="fas fa-arrow-left"></i>
+
+                Back
+
+            </a>
+
+        </div>
+
+        <div class="verification-footer"></div>
+
+    </div>
+
+    <script src="verify-code.js"></script>
+
+</body>
+
+</html>

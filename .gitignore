@@ -1,0 +1,36 @@
+﻿# Dependencies
+node_modules/
+**/node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Database files
+*.sql
+*.sql.gz
+*.sqlite
+*.db
+backup/
+backups/
+
+# System files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Temporary files
+*.tmp
+
+# Compiled files
+*.exe
+*.obj
+
+# Compiled files
+*.exe
+*.obj

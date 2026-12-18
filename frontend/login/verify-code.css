@@ -1,0 +1,242 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #d71920;
+    --primary-dark: #b51218;
+    --primary-light: #fff1f1;
+    --dark: #1f2937;
+    --text: #374151;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --background: #f5f6f8;
+    --white: #ffffff;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+   background-image: url("https://static.vecteezy.com/system/resources/previews/023/344/109/original/trendy-customer-representative-vector.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+.verification-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.verification-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 40px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.verification-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 16px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.verification-header h1 {
+    font-size: 24px;
+    color: var(--dark);
+    margin-bottom: 7px;
+}
+
+.verification-header p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.phone-info {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: var(--primary-light);
+    border-radius: 8px;
+    margin-bottom: 23px;
+}
+
+.phone-info > i {
+    color: var(--primary);
+    font-size: 19px;
+    margin-top: 2px;
+}
+
+.phone-info strong {
+    color: var(--dark);
+    font-size: 12px;
+}
+
+.phone-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.form-group label {
+    display: block;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.verification-input {
+    width: 100%;
+    height: 55px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    text-align: center;
+    letter-spacing: 10px;
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--dark);
+    transition: 0.2s;
+}
+
+.verification-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(215, 25, 32, 0.08);
+}
+
+.code-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    font-size: 11px;
+}
+
+.code-actions span {
+    color: var(--muted);
+}
+
+.code-actions button {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.code-actions button:hover {
+    text-decoration: underline;
+}
+
+.timer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 17px 0;
+}
+
+.verify-btn {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.verify-btn:hover {
+    background: var(--primary-dark);
+}
+
+.form-message {
+    min-height: 16px;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 14px;
+}
+
+.back-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.verification-footer {
+    margin-top: 25px;
+}
+
+.verification-footer p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+@media (max-width: 500px) {
+
+    .verification-card {
+        padding: 30px 22px;
+    }
+}
+.email-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.email-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(215, 25, 32, 0.08);
+}
+
+.verify-btn:disabled,
+.code-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Progress</title>
+
+    <link rel="stylesheet" href="progress.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>SMATT</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="home.html">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="attendance.html">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+                <a href="absentees.html">
+                    <i class="fas fa-user-xmark"></i>
+                    Absentees
+                </a>
+
+                <a href="progress.html" class="active">
+                    <i class="fas fa-chart-line"></i>
+                    Progress
+                </a>
+
+            </nav>
+
+            <div class="header-right">
+
+                <div class="search">
+
+                    <input
+                        type="text"
+                        id="unitSearch"
+                        placeholder="Search unit code...">
+
+                    <button type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+                </div>
+
+                <a href="notifications.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </a>
+
+                <div class="lecturer-profile" id="lecturerProfile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <h4>Loading...</h4>
+                        <p>Lecturer</p>
+
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+
+                        <a href="settings.html">
+                            <i class="fas fa-gear"></i>
+                            Settings
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="../login/login.html"
+                            class="logout-link"
+                            onclick="logout()">
+
+                            <i class="fas fa-right-from-bracket"></i>
+                            Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <div>
+
+                    <h1>Attendance Progress</h1>
+
+                    <p>
+                        Track attendance performance across your assigned units.
+                    </p>
+
+                </div>
+
+                <div class="period-select">
+
+                    <i class="fas fa-calendar"></i>
+
+                    <select id="periodSelect">
+
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="semester">This Semester</option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+            <section class="summary">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="classesHeld">0</h3>
+                        <p>Classes Held</p>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="presentRecords">0</h3>
+                        <p>Present Records</p>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-user-xmark"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="absentRecords">0</h3>
+                        <p>Absent Records</p>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+
+                    <div>
+                        <h3 id="attendanceRate">0%</h3>
+                        <p>Attendance Rate</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="progress-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Attendance Trend</h2>
+
+                        <p>
+                            Attendance performance over the selected period.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="chart">
+
+                    <div class="chart-bars" id="chartBars"></div>
+
+                </div>
+
+            </section>
+
+            <section class="units-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Unit Performance</h2>
+
+                        <p>
+                            Attendance performance for each assigned unit.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="unit-list" id="unitList">
+
+                    <p>No attendance data available.</p>
+
+                </div>
+
+            </section>
+
+            <section class="performance">
+
+                <div class="performance-card">
+
+                    <div class="performance-icon">
+                        <i class="fas fa-arrow-trend-up"></i>
+                    </div>
+
+                    <div>
+                        <h3>Highest Attendance</h3>
+                        <p id="highestUnit">No data</p>
+                        <strong id="highestRate">0%</strong>
+                    </div>
+
+                </div>
+
+                <div class="performance-card">
+
+                    <div class="performance-icon">
+                        <i class="fas fa-arrow-trend-down"></i>
+                    </div>
+
+                    <div>
+                        <h3>Lowest Attendance</h3>
+                        <p id="lowestUnit">No data</p>
+                        <strong id="lowestRate">0%</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="logout.js"></script>
+    <script src="progress.js"></script>
+    <script src="../auth.js"></script>
+
+</body>
+
+</html>

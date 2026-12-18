@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home</title>
+
+    <link rel="stylesheet" href="home.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>SMATT</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="home.html" class="active">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="attendance.html">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+                <a href="absentees.html">
+                    <i class="fas fa-user-xmark"></i>
+                    Absentees
+                </a>
+
+                <a href="progress.html">
+                    <i class="fas fa-chart-line"></i>
+                    Progress
+                </a>
+
+            </nav>
+
+            <div class="header-right">
+
+                <div class="search">
+
+                    <input
+                        type="text"
+                        placeholder="Search unit code...">
+
+                    <button type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+                </div>
+
+                <a href="notifications.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">0</span>
+                </a>
+
+                <div class="lecturer-profile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <h4>Loading...</h4>
+
+                        <p>Lecturer</p>
+
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="welcome">
+
+                <h1>Loading...</h1>
+
+                <p>
+                    Here's your teaching schedule and attendance overview.
+                </p>
+
+            </section>
+
+            <section class="stats">
+
+                <div class="stat-card">
+
+                    <i class="fas fa-book"></i>
+
+                    <div>
+
+                        <h3 id="classesToday">0</h3>
+
+                        <p>Classes Today</p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-users"></i>
+
+                    <div>
+
+                        <h3 id="totalStudents">0</h3>
+
+                        <p>Total Students</p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-user-check"></i>
+
+                    <div>
+
+                        <h3 id="studentsPresent">0</h3>
+
+                        <p>Students Present</p>
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-chart-pie"></i>
+
+                    <div>
+
+                        <h3 id="attendanceRate">0%</h3>
+
+                        <p>Attendance Rate</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="today">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Today's Classes</h2>
+
+                        <p>
+                            Your assigned units and attendance status for today.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="schedule-grid" id="scheduleToday">
+
+                    <div class="no-results">
+                        No classes scheduled for today.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="weekly-overview">
+
+                <div class="overview-header">
+
+                    <div>
+
+                        <h2>Attendance Overview</h2>
+
+                        <p>
+                            Your attendance performance this week.
+                        </p>
+
+                    </div>
+
+                    <a href="progress.html">
+                        View Full Progress
+                    </a>
+
+                </div>
+
+                <div class="overview-cards">
+
+                    <div class="overview-card">
+
+                        <div class="overview-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 id="classesHeld">0</h3>
+
+                            <p>Classes Held</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="overview-card">
+
+                        <div class="overview-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 id="presentRecords">0</h3>
+
+                            <p>Present Records</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="overview-card">
+
+                        <div class="overview-icon">
+                            <i class="fas fa-user-xmark"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 id="absentRecords">0</h3>
+
+                            <p>Absent Records</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="overview-card">
+
+                        <div class="overview-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 id="weeklyRate">0%</h3>
+
+                            <p>Weekly Rate</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="home.js"></script>
+    <script src="../auth.js"></script>
+    <script src="logout.js"></script>
+
+</body>
+
+</html>

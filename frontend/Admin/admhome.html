@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Home</title>
+    <link rel="stylesheet" href="admhome.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+        <a href="admhome.html" class="active">
+            <i class="fa-solid fa-house"></i> Home
+        </a>
+
+        <a href="admstudents.html">
+            <i class="fa-solid fa-users"></i> Students
+        </a>
+
+        <a href="admlecturers.html">
+            <i class="fa-solid fa-chalkboard-user"></i> Lecturers
+        </a>
+
+        <a href="admunits.html">
+            <i class="fa-solid fa-book"></i> Units
+        </a>
+
+        <a href="admtimetable.html">
+            <i class="fa-solid fa-calendar-days"></i> Timetable
+        </a>
+    </nav>
+
+    <div class="top-right">
+
+        <a href="admnotifications.html" class="notification">
+            <i class="fa-solid fa-bell"></i>
+            <span id="notificationBadge">0</span>
+        </a>
+
+        <div class="admin-profile" id="adminProfile">
+
+            <div class="profile-info">
+
+                <div class="profile-avatar">A</div>
+
+               <strong id="adminName">Admin Name</strong>
+               <small>Administrator</small>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i>
+                    Profile
+                </a>
+
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <a href="../login/login.html"
+                   class="logout-link"
+                   onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="welcome-section">
+
+        <div>
+            <p class="date" id="todayDate"></p>
+
+            <h1>Welcome, <span id="adminNameDisplay">Admin Name</span></h1>
+
+            <p>
+                Here's an overview of the institution's attendance system.
+            </p>
+        </div>
+
+
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+                <span>Total Students</span>
+                <h2 id="totalStudents">0</h2>
+                <small>Registered students</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+
+            <div>
+                <span>Total Lecturers</span>
+                <h2 id="totalLecturers">0</h2>
+                <small>Registered lecturers</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <div>
+                <span>Total Units</span>
+                <h2 id="totalUnits">0</h2>
+                <small>Registered units</small>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <div>
+                <span>Overall Attendance</span>
+                <h2 id="overallAttendance">—</h2>
+                <small>Current semester</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <div class="card attendance-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Attendance Overview</h2>
+                    <p>Institution attendance</p>
+                </div>
+
+                <select id="attendancePeriod">
+                    <option value="semester">This Semester</option>
+                    <option value="month">This Month</option>
+                    <option value="week">This Week</option>
+                </select>
+
+            </div>
+
+            <div class="attendance-content">
+
+                <div class="attendance-circle">
+
+                    <div>
+                        <strong id="attendancePercentage">—</strong>
+                        <span>Attendance</span>
+                    </div>
+
+                </div>
+
+                <div class="attendance-details">
+
+                    <div>
+                        <span>
+                            <i class="fa-solid fa-circle present"></i>
+                            Present
+                        </span>
+
+                        <strong id="presentPercentage">—</strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            <i class="fa-solid fa-circle absent"></i>
+                            Absent
+                        </span>
+
+                        <strong id="absentPercentage">—</strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            <i class="fa-solid fa-circle warning"></i>
+                            Below 80%
+                        </span>
+
+                        <strong id="below80Count">—</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card activity-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Recent Activity</h2>
+                    <p>Latest system activity</p>
+                </div>
+
+            </div>
+
+            <div class="activity-list" id="activityList"></div>
+
+        </div>
+
+    </section>
+
+    <section class="bottom-grid">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Students Needing Attention</h2>
+
+                    <p>
+                        Students below the 80% attendance requirement
+                    </p>
+                </div>
+
+                <a href="admstudents.html">
+                    View Students
+                </a>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Registration No.</th>
+                            <th>Attendance</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attentionTableBody">
+
+                        <tr>
+                            <td colspan="4">
+                                Attendance data not available yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card quick-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Frequently used actions</p>
+                </div>
+
+            </div>
+
+            <div class="quick-actions">
+
+                <a href="admstudents.html" class="action-btn">
+                    <i class="fa-solid fa-users"></i>
+                    Students
+                </a>
+
+                <a href="admlecturers.html" class="action-btn">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    Lecturers
+                </a>
+
+                <a href="admunits.html" class="action-btn">
+                    <i class="fa-solid fa-book"></i>
+                    Units
+                </a>
+
+                <a href="admtimetable.html" class="action-btn">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Timetable
+                </a>
+        
+        </div>
+
+    </section>
+
+</main>
+
+<script src="logout.js"></script>
+<script src="admhome.js"></script>
+<script src="../admin-auth.js"></script>
+
+</body>
+</html>

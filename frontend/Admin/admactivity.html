@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Activity</title>
+    <link rel="stylesheet" href="admactivity.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+        <a href="admhome.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="admstudents.html"><i class="fa-solid fa-users"></i> Students</a>
+        <a href="admlecturers.html"><i class="fa-solid fa-chalkboard-user"></i> Lecturers</a>
+        <a href="admunits.html"><i class="fa-solid fa-book"></i> Units</a>
+        <a href="admtimetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+    </nav>
+
+   <a href="admnotifications.html" class="notification-icon">
+        <i class="fas fa-bell"></i>
+        <span class="notification-count">3</span>
+    </a>    
+
+        <div class="admin-profile" id="adminProfile">
+            <div class="profile-info">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Admin Name</strong>
+                    <small>Administrator</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i> Profile
+                </a>
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="../login/login.html" class="logout-link" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+        <div>
+            <p class="date" id="todayDate"></p>
+            <h1>System Activity</h1>
+            <p>View recent activities performed across the system.</p>
+        </div>
+
+        <button class="clear-btn" id="clearActivity">
+            <i class="fa-solid fa-trash"></i>
+            Clear Activity
+        </button>
+    </section>
+
+    <section class="filter-card">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="activitySearch" placeholder="Search activity...">
+        </div>
+
+        <select id="activityFilter">
+            <option value="all">All Activities</option>
+            <option value="students">Students</option>
+            <option value="lecturers">Lecturers</option>
+            <option value="units">Units</option>
+            <option value="attendance">Attendance</option>
+            <option value="timetable">Timetable</option>
+            <option value="account">Account</option>
+        </select>
+
+        <select id="timeFilter">
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+        </select>
+    </section>
+
+    <section class="activity-card">
+
+        <div class="activity-header">
+            <div>
+                <h2>Recent Activity</h2>
+                <p id="activityCount">Showing 10 activities</p>
+            </div>
+        </div>
+
+        <div class="activity-list" id="activityList">
+
+            <div class="activity-item" data-category="students" data-time="today">
+                <div class="activity-icon blue">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>New student registered</strong>
+                        <span class="activity-tag blue-tag">Student</span>
+                    </div>
+                    <p>Student CS/2024/078 was added to the Computer Science programme.</p>
+                    <small>10 minutes ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="attendance" data-time="today">
+                <div class="activity-icon green">
+                    <i class="fa-solid fa-fingerprint"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Attendance recorded</strong>
+                        <span class="activity-tag green-tag">Attendance</span>
+                    </div>
+                    <p>COMP 113 attendance was completed successfully.</p>
+                    <small>25 minutes ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="lecturers" data-time="today">
+                <div class="activity-icon purple">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Lecturer added</strong>
+                        <span class="activity-tag purple-tag">Lecturer</span>
+                    </div>
+                    <p>A new lecturer account was created for the institution.</p>
+                    <small>1 hour ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="units" data-time="today">
+                <div class="activity-icon orange">
+                    <i class="fa-solid fa-book-medical"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Unit updated</strong>
+                        <span class="activity-tag orange-tag">Unit</span>
+                    </div>
+                    <p>COMP 214 Database Systems information was updated.</p>
+                    <small>2 hours ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="timetable" data-time="today">
+                <div class="activity-icon red">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Timetable session created</strong>
+                        <span class="activity-tag red-tag">Timetable</span>
+                    </div>
+                    <p>COMP 214 was scheduled for Tuesday from 08:00 to 10:00.</p>
+                    <small>3 hours ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="students" data-time="week">
+                <div class="activity-icon blue">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Student record updated</strong>
+                        <span class="activity-tag blue-tag">Student</span>
+                    </div>
+                    <p>Student information for CS/2024/031 was updated.</p>
+                    <small>Yesterday</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="lecturers" data-time="week">
+                <div class="activity-icon purple">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Lecturer status updated</strong>
+                        <span class="activity-tag purple-tag">Lecturer</span>
+                    </div>
+                    <p>A lecturer account status was changed to active.</p>
+                    <small>Yesterday</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="attendance" data-time="week">
+                <div class="activity-icon green">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Attendance report generated</strong>
+                        <span class="activity-tag green-tag">Attendance</span>
+                    </div>
+                    <p>The weekly institution attendance report was generated.</p>
+                    <small>2 days ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="account" data-time="month">
+                <div class="activity-icon gray">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Password updated</strong>
+                        <span class="activity-tag gray-tag">Account</span>
+                    </div>
+                    <p>Administrator account password was changed successfully.</p>
+                    <small>5 days ago</small>
+                </div>
+            </div>
+
+            <div class="activity-item" data-category="timetable" data-time="month">
+                <div class="activity-icon red">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">
+                        <strong>Timetable updated</strong>
+                        <span class="activity-tag red-tag">Timetable</span>
+                    </div>
+                    <p>The weekly timetable was updated with new sessions.</p>
+                    <small>1 week ago</small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <h3>No activity found</h3>
+            <p>There are no activities matching your current filters.</p>
+        </div>
+
+        <div class="pagination">
+            <button id="previousPage">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="page-number active">1</button>
+            <button class="page-number">2</button>
+            <button class="page-number">3</button>
+            <button id="nextPage">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="logout.js"></script>
+    <script src="admactivity.js"></script>
+    <script src="../admin-auth.js"></script>
+</body>
+</html>

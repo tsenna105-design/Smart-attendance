@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings</title>
+
+    <link rel="stylesheet" href="settings.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>SMATT</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="home.html">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="attendance.html">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+                <a href="absentees.html">
+                    <i class="fas fa-user-xmark"></i>
+                    Absentees
+                </a>
+
+                <a href="progress.html">
+                    <i class="fas fa-chart-line"></i>
+                    Progress
+                </a>
+
+            </nav>
+
+            <div class="header-right">
+
+             <a href="notifications.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </a>
+
+                <div class="lecturer-profile" id="lecturerProfile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <h4>Lecturer Name</h4>
+                        <p>Lecturer</p>
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+
+                        <a href="settings.html">
+                            <i class="fas fa-gear"></i>
+                            Settings
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="../login/login.html" class="logout-link" onclick="logout()">
+                            <i class="fas fa-right-from-bracket"></i>
+                            Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <h1>Settings</h1>
+
+                <p>Manage your account, security, notifications and preferences.</p>
+
+            </section>
+
+            <section class="settings-container">
+
+                <div class="settings-card">
+
+                    <div class="settings-title">
+
+                        <i class="fas fa-user"></i>
+
+                        <div>
+                            <h2>Profile</h2>
+                            <p>Manage your profile photo and view your official information.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-setting">
+
+                        <div class="settings-profile-image">
+                            <i class="fas fa-user"></i>
+                        </div>
+
+                        <div class="profile-photo-info">
+                            <h3>Profile Photo</h3>
+                            <p>Upload a photo to personalize your profile.</p>
+                        </div>
+
+                        <button class="change-photo-btn" id="changePhoto">
+                            <i class="fas fa-camera"></i>
+                            Change Photo
+                        </button>
+
+                    </div>
+
+                    <div class="official-details">
+
+                        <div class="setting-detail">
+                            <span>Full Name</span>
+                            <strong>Lecturer Name</strong>
+                        </div>
+
+                        <div class="setting-detail">
+                            <span>Employee Number</span>
+                            <strong>LEC/2024/001</strong>
+                        </div>
+
+                        <div class="setting-detail">
+                            <span>Email</span>
+                            <strong>lecturer@example.com</strong>
+                        </div>
+
+                        <div class="setting-detail">
+                            <span>Department</span>
+                            <strong>Computer Science</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="official-note">
+                        <i class="fas fa-circle-info"></i>
+                        Official employee information can only be changed by the administrator.
+                    </div>
+
+                </div>
+
+                <div class="settings-card">
+
+                    <div class="settings-title">
+
+                        <i class="fas fa-lock"></i>
+
+                        <div>
+                            <h2>Security</h2>
+                            <p>Manage your account password.</p>
+                        </div>
+
+                    </div>
+
+                    <button class="settings-action" id="changePassword">
+
+                        <div class="action-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+
+                        <div class="action-info">
+                            <h3>Change Password</h3>
+                            <p>Update your account password.</p>
+                        </div>
+
+                        <i class="fas fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="settings-card">
+
+                    <div class="settings-title">
+
+                        <i class="fas fa-bell"></i>
+
+                        <div>
+                            <h2>Notifications</h2>
+                            <p>Choose which notifications you want to receive.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="setting-option">
+
+                        <div>
+                            <h3>Attendance Reminders</h3>
+                            <p>Receive reminders about attendance.</p>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+
+                    <div class="setting-option">
+
+                        <div>
+                            <h3>Absentee Alerts</h3>
+                            <p>Receive alerts about student absences.</p>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+
+                    <div class="setting-option">
+
+                        <div>
+                            <h3>Progress Updates</h3>
+                            <p>Receive updates about student progress.</p>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="settings-card">
+
+                    <div class="settings-title">
+
+                        <i class="fas fa-palette"></i>
+
+                        <div>
+                            <h2>Appearance</h2>
+                            <p>Customize how the system looks.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="setting-option">
+
+                        <div>
+                            <h3>Dark Mode</h3>
+                            <p>Switch between light and dark appearance.</p>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox" id="darkMode">
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="settings-card">
+
+                    <div class="settings-title">
+
+                        <i class="fas fa-right-from-bracket"></i>
+
+                        <div>
+                            <h2>System</h2>
+                            <p>Manage your system session.</p>
+                        </div>
+
+                    </div>
+
+                    <button class="logout-btn" id="logout">
+
+                        <i class="fas fa-right-from-bracket"></i>
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="logout.js"></script>
+    <script src="settings.js"></script>
+     <script src="logout.js"></script>
+
+</body>
+
+</html>

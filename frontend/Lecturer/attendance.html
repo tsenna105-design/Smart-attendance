@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance</title>
+
+    <link rel="stylesheet" href="attendance.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>SMATT</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="home.html">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="attendance.html" class="active">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+                <a href="absentees.html">
+                    <i class="fas fa-user-xmark"></i>
+                    Absentees
+                </a>
+
+                <a href="progress.html">
+                    <i class="fas fa-chart-line"></i>
+                    Progress
+                </a>
+
+            </nav>
+
+            <div class="header-right">
+
+                <div class="search">
+
+                    <input
+                        type="text"
+                        id="unitSearch"
+                        placeholder="Search unit code...">
+
+                    <button type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+                </div>
+
+                <a href="notifications.html"
+                    class="notification-icon">
+
+                    <i class="fas fa-bell"></i>
+
+                    <span class="notification-count">
+                        0
+                    </span>
+
+                </a>
+
+                <div class="lecturer-profile"
+                    id="lecturerProfile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <h4>Loading...</h4>
+                        <p>Lecturer</p>
+
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="profile-dropdown"
+                        id="profileDropdown">
+
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+
+                        <a href="settings.html">
+                            <i class="fas fa-gear"></i>
+                            Settings
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="../login/login.html"
+                            class="logout-link"
+                            onclick="logout()">
+
+                            <i class="fas fa-right-from-bracket"></i>
+                            Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <div>
+
+                    <h1>Attendance</h1>
+
+                    <p>
+                        Manage and monitor the current attendance session.
+                    </p>
+
+                </div>
+
+                <div class="session-date">
+
+                    <i class="fas fa-calendar-day"></i>
+
+                    <span id="todayDate">
+                        Loading...
+                    </span>
+
+                </div>
+
+            </section>
+
+            <section class="unit-header">
+
+                <div class="unit-title">
+
+                    <div class="unit-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                    <div>
+
+                        <span>Selected Unit</span>
+
+                        <h2 id="unitCode">
+                            No Unit Selected
+                        </h2>
+
+                        <p id="unitName">
+                            Select an assigned unit
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="unit-details">
+
+                    <div>
+
+                        <i class="fas fa-clock"></i>
+
+                        <span id="unitTime">
+                            --
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i class="fas fa-location-dot"></i>
+
+                        <span id="unitVenue">
+                            --
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i class="fas fa-users"></i>
+
+                        <span id="expectedStudents">
+                            0 Students
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="attendance-session">
+
+                <div class="session-top">
+
+                    <div>
+
+                        <h2>Attendance Session</h2>
+
+                        <p>
+                            Start the session to begin recording attendance.
+                        </p>
+
+                    </div>
+
+                    <div class="session-status status-ready"
+                        id="sessionStatus">
+
+                        <span class="status-dot"></span>
+
+                        Ready to Start
+
+                    </div>
+
+                </div>
+
+                <div class="session-control">
+
+                    <div class="session-time">
+
+                        <span>Attendance Window</span>
+
+                        <strong>30 Minutes</strong>
+
+                    </div>
+
+                    <div class="session-time">
+
+                        <span>Session Status</span>
+
+                        <strong id="sessionStatusText">
+                            Not Started
+                        </strong>
+
+                    </div>
+
+                    <div class="session-time">
+
+                        <span>Students Expected</span>
+
+                        <strong id="sessionExpected">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="start-btn"
+                        id="startAttendance">
+
+                        <i class="fas fa-play"></i>
+
+                        Start Attendance
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section class="live-attendance">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Live Attendance</h2>
+
+                        <p>
+                            Attendance records received from the fingerprint system.
+                        </p>
+
+                    </div>
+
+                    <div class="live-indicator">
+
+                        <span></span>
+
+                        Live
+
+                    </div>
+
+                </div>
+
+                <div class="attendance-stats">
+
+                    <div class="attendance-stat">
+
+                        <div class="stat-icon present-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="presentCount">
+                                0
+                            </strong>
+
+                            <span>Present</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="attendance-stat">
+
+                        <div class="stat-icon absent-icon">
+                            <i class="fas fa-user-xmark"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="absentCount">
+                                0
+                            </strong>
+
+                            <span>Not Yet Scanned</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="attendance-stat">
+
+                        <div class="stat-icon total-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="totalStudents">
+                                0
+                            </strong>
+
+                            <span>Total Students</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="attendance-stat">
+
+                        <div class="stat-icon rate-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="attendanceRate">
+                                0%
+                            </strong>
+
+                            <span>Attendance Rate</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="attendance-progress-card">
+
+                    <div class="progress-header">
+
+                        <div>
+
+                            <h3>Scanning Progress</h3>
+
+                            <p>
+                                Students scanned by the fingerprint system.
+                            </p>
+
+                        </div>
+
+                        <strong id="progressText">
+                            0 / 0
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="attendanceProgress">
+                        </div>
+
+                    </div>
+
+                    <div class="progress-footer">
+
+                        <span>
+
+                            <i class="fas fa-fingerprint"></i>
+
+                            Waiting for fingerprint scans
+
+                        </span>
+
+                        <span id="lastUpdated">
+                            Last updated: --
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="session-results">
+
+                <div class="results-header">
+
+                    <div>
+
+                        <h2>Attendance Results</h2>
+
+                        <p>
+                            Final attendance results will appear after the session closes.
+                        </p>
+
+                    </div>
+
+                    <div class="result-status"
+                        id="resultStatus">
+
+                        <i class="fas fa-hourglass-half"></i>
+
+                        Session Not Started
+
+                    </div>
+
+                </div>
+
+                <div class="results-grid">
+
+                    <div class="result-card">
+
+                        <div class="result-card-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="finalPresent">
+                                0
+                            </strong>
+
+                            <span>
+                                Students Present
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="result-card">
+
+                        <div class="result-card-icon">
+                            <i class="fas fa-user-xmark"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="finalAbsent">
+                                0
+                            </strong>
+
+                            <span>
+                                Students Absent
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="result-card">
+
+                        <div class="result-card-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+
+                        <div>
+
+                            <strong id="finalRate">
+                                0%
+                            </strong>
+
+                            <span>
+                                Final Attendance Rate
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="result-actions">
+
+                    <button
+                        class="secondary-btn"
+                        id="viewAbsentees">
+
+                        <i class="fas fa-user-xmark"></i>
+
+                        View Absentees
+
+                    </button>
+
+                    <button
+                        class="primary-btn"
+                        id="closeAttendance">
+
+                        <i class="fas fa-lock"></i>
+
+                        Close Attendance
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section class="attendance-info">
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>Fingerprint Attendance</h3>
+
+                        <p>
+                            Student attendance is recorded through the fingerprint system.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        <i class="fas fa-rotate"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>Live Updates</h3>
+
+                        <p>
+                            Attendance statistics update automatically as students scan.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>Secure Records</h3>
+
+                        <p>
+                            Attendance records are securely stored for future reference.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="logout.js"></script>
+    <script src="attendance.js"></script>
+    <script src="../auth.js"></script>
+
+</body>
+
+</html>

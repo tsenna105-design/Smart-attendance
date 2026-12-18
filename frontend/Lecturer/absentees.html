@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Absentees</title>
+
+    <link rel="stylesheet" href="absentees.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>SMATT</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="home.html">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="attendance.html">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+                <a href="absentees.html" class="active">
+                    <i class="fas fa-user-xmark"></i>
+                    Absentees
+                </a>
+
+                <a href="progress.html">
+                    <i class="fas fa-chart-line"></i>
+                    Progress
+                </a>
+
+            </nav>
+
+            <div class="header-right">
+
+                <div class="search">
+
+                    <input
+                        type="text"
+                        placeholder="Search student...">
+
+                    <button type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+
+                </div>
+
+                <a href="notifications.html" class="notification-icon">
+
+                    <i class="fas fa-bell"></i>
+
+                    <span class="notification-count">
+                        0
+                    </span>
+
+                </a>
+
+                <div class="lecturer-profile" id="lecturerProfile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <h4>Loading...</h4>
+                        <p>Lecturer</p>
+
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="profile-dropdown"
+                        id="profileDropdown">
+
+                        <a href="profile.html">
+
+                            <i class="fas fa-user"></i>
+                            Profile
+
+                        </a>
+
+                        <a href="settings.html">
+
+                            <i class="fas fa-gear"></i>
+                            Settings
+
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="../login/login.html"
+                            class="logout-link"
+                            onclick="logout()">
+
+                            <i class="fas fa-right-from-bracket"></i>
+                            Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <div>
+
+                    <h1>Absent Students</h1>
+
+                    <p>
+                        Students who were not recorded during the attendance session.
+                    </p>
+
+                </div>
+
+                <div class="session-date">
+
+                    <i class="fas fa-calendar"></i>
+
+                    <span id="sessionDate">
+                        Loading...
+                    </span>
+
+                </div>
+
+            </section>
+
+            <section class="unit-header">
+
+                <div class="unit-icon">
+
+                    <i class="fas fa-book"></i>
+
+                </div>
+
+                <div class="unit-info">
+
+                    <h2 id="unitCode">
+                        Loading...
+                    </h2>
+
+                    <p id="unitName">
+                        Loading...
+                    </p>
+
+                </div>
+
+                <div class="unit-details">
+
+                    <div>
+
+                        <i class="fas fa-clock"></i>
+
+                        <span id="unitTime">
+                            Loading...
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <i class="fas fa-location-dot"></i>
+
+                        <span id="unitVenue">
+                            Loading...
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="summary">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="fas fa-users"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 id="totalStudents">
+                            0
+                        </h3>
+
+                        <p>Total Students</p>
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="fas fa-user-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 id="presentStudents">
+                            0
+                        </h3>
+
+                        <p>Present</p>
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="fas fa-user-xmark"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3 id="absentStudents">
+                            0
+                        </h3>
+
+                        <p>Absent</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="absentees-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Absent Students</h2>
+
+                        <p>
+                            Students who were not recorded in this session.
+                        </p>
+
+                    </div>
+
+                    <div class="student-search">
+
+                        <i class="fas fa-search"></i>
+
+                        <input
+                            type="text"
+                            id="studentSearch"
+                            placeholder="Search registration number or name">
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>
+                                    Registration Number
+                                </th>
+
+                                <th>
+                                    Student Name
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="absenteesTable">
+
+                            <tr>
+
+                                <td colspan="4">
+                                    Loading attendance records...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="actions">
+
+                <button
+                    class="back-btn"
+                    id="backAttendance">
+
+                    <i class="fas fa-arrow-left"></i>
+
+                    Back to Attendance
+
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="logout.js"></script>
+    <script src="absentees.js"></script>
+    <script src="../auth.js"></script>
+
+</body>
+
+</html>

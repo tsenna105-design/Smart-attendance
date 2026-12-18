@@ -1,0 +1,205 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile</title>
+    <link rel="stylesheet" href="admprofile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">SMATT</div>
+
+    <nav class="nav-links">
+        <a href="admhome.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="admstudents.html"><i class="fa-solid fa-users"></i> Students</a>
+        <a href="admlecturers.html"><i class="fa-solid fa-chalkboard-user"></i> Lecturers</a>
+        <a href="admunits.html"><i class="fa-solid fa-book"></i> Units</a>
+        <a href="admtimetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+    </nav>
+
+    <div class="top-right">
+        <a href="admnotifications.html" class="notification">
+            <i class="fa-solid fa-bell"></i>
+            <span>33</span>
+        </a>
+
+        <div class="admin-profile" id="adminProfile">
+            <div class="profile-info">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong id="adminName">Loading...</strong>
+                    <small>Administrator</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="admprofile.html">
+                    <i class="fa-solid fa-user"></i> Profile
+                </a>
+                <a href="admsettings.html">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="../login/login.html" class="logout-link" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-header">
+        <div>
+            <p class="date" id="todayDate"></p>
+            <h1>Admin Profile</h1>
+            <p>View your administrator account information.</p>
+        </div>
+    </section>
+
+    <section class="profile-layout">
+
+        <div class="card profile-card">
+            <div class="profile-top">
+                <div class="large-avatar">A</div>
+                <div>
+                    <h2 id="profileCardName">Loading...</h2>
+                    <p>System Administrator</p>
+                    <span class="active-status">
+                        <i class="fa-solid fa-circle"></i> Active Account
+                    </span>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <a href="admsettings.html" class="primary-btn">
+                    <i class="fa-solid fa-gear"></i>
+                    Account Settings
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Administrator Information</h2>
+                    <p>Official account details</p>
+                </div>
+                <i class="fa-solid fa-id-card header-icon"></i>
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span>Full Name</span>
+                    <strong id="detailFullName">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Identity Number</span>
+                    <strong id="detailIdentity">Loading...</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Email Address</span>
+                    <strong id="detailEmail">Loading...</strong>
+                </div>
+
+
+                <div class="detail-item">
+                    <span>Role</span>
+                    <strong id="detailRole">Administrator</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Office</span>
+                    <strong id="detailOffice">Administration</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Account Status</span>
+                    <strong class="status-active" id="detailStatus">Active</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Access Level</span>
+                    <strong id="detailAccess">Full System Access</strong>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card access-card">
+        <div class="card-header">
+            <div>
+                <h2>System Access</h2>
+                <p>Areas available to your administrator account</p>
+            </div>
+            <i class="fa-solid fa-shield-halved header-icon"></i>
+        </div>
+
+        <div class="access-grid">
+
+            <div class="access-item">
+                <div class="access-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <strong>Students</strong>
+                    <p>Manage student records and attendance information.</p>
+                </div>
+            </div>
+
+            <div class="access-item">
+                <div class="access-icon">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div>
+                    <strong>Lecturers</strong>
+                    <p>Manage lecturer accounts and assigned units.</p>
+                </div>
+            </div>
+
+            <div class="access-item">
+                <div class="access-icon">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+                <div>
+                    <strong>Units</strong>
+                    <p>Manage academic units and registrations.</p>
+                </div>
+            </div>
+
+            <div class="access-item">
+                <div class="access-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div>
+                    <strong>Timetable</strong>
+                    <p>Manage class schedules, venues and sessions.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="info-note">
+        <i class="fa-solid fa-circle-info"></i>
+        <p>Your name, identity number, email and official role are managed by the institution. Contact the system administrator if any official information needs to be changed.</p>
+    </div>
+
+</main>
+
+<script src="logout.js"></script>
+<script src="admprofile.js"></script>
+<script src="../admin-auth.js"></script>
+
+</body>
+</html>

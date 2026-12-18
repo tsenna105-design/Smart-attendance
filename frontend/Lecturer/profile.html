@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile</title>
+
+    <link rel="stylesheet" href="profile.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>SMATT</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="home.html">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="attendance.html">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+                <a href="absentees.html">
+                    <i class="fas fa-user-xmark"></i>
+                    Absentees
+                </a>
+
+                <a href="progress.html">
+                    <i class="fas fa-chart-line"></i>
+                    Progress
+                </a>
+
+            </nav>
+
+            <div class="header-right">
+
+                <a href="notifications.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </a>
+                
+                <div class="lecturer-profile" id="lecturerProfile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <h4>Lecturer Name</h4>
+                        <p>Lecturer</p>
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+
+                        <a href="settings.html">
+                            <i class="fas fa-gear"></i>
+                            Settings
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <a href="../login/login.html" class="logout-link" onclick="logout()">
+                            <i class="fas fa-right-from-bracket"></i>
+                            Logout
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <h1>My Profile</h1>
+
+                <p>View your lecturer information.</p>
+
+            </section>
+
+            <section class="profile-card">
+
+                <div class="profile-top">
+
+                    <div class="large-profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-name">
+
+                        <h2>Lecturer Name</h2>
+
+                        <p>Lecturer</p>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="detail">
+                        <span>Employee Number</span>
+                        <strong>LEC/2024/001</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Email</span>
+                        <strong>lecturer@example.com</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Phone</span>
+                        <strong>+254 700 000 000</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>Department</span>
+                        <strong>Computer Science</strong>
+                    </div>
+
+                </div>
+
+                <div class="profile-note">
+
+                    <i class="fas fa-circle-info"></i>
+
+                    <span>
+                        Official employee information can only be changed by the administrator.
+                    </span>
+
+                </div>
+
+                <a href="settings.html" class="settings-btn">
+                    <i class="fas fa-gear"></i>
+                    Go to Settings
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="logout.js"></script>
+    <script src="profile.js"></script>
+     <script src="logout.js"></script>
+
+</body>
+
+</html>

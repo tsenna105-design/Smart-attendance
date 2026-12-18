@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications</title>
+
+    <link rel="stylesheet" href="stdnotifications.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="topbar">
+
+            <div class="logo">
+                <h2>SMATT</h2>
+            </div>
+
+            <nav class="navigation">
+
+                <a href="stdhome.html">
+                    <i class="fas fa-house"></i>
+                    Home
+                </a>
+
+                <a href="stdattendance.html">
+                    <i class="fas fa-clipboard-check"></i>
+                    Attendance
+                </a>
+
+              
+            </nav>
+
+            <div class="header-right">
+
+                <a href="stdnotifications.html" class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" style="display: none;">0</span>
+                </a>
+
+                <div class="student-profile" id="studentProfile">
+
+                    <div class="profile-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <h4>Student Name</h4>
+                        <p>CS/2024/001</p>
+                    </div>
+
+                    <i class="fas fa-chevron-down"></i>
+
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <a href="stdprofile.html">
+                            <i class="fas fa-user"></i>
+                            Profile
+                        </a>
+
+                        <a href="stdnotifications.html">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                       <a href="../login/login.html" class="logout-link" onclick="logout()">
+    <i class="fas fa-right-from-bracket"></i>
+    Logout
+</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <div>
+                    <h1>Notifications</h1>
+                    <p>View your attendance alerts and important updates.</p>
+                </div>
+
+                <div class="date">
+                    <i class="fas fa-calendar-day"></i>
+                    <span id="todayDate">Today's Date</span>
+                </div>
+
+            </section>
+
+            <section class="notification-summary">
+
+                <div class="summary-item">
+
+                    <div class="summary-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+
+                    <div>
+                        <span>Unread Notifications</span>
+                        <strong id="unreadCount">0</strong>
+                    </div>
+
+                </div>
+
+                <button id="markAllRead">
+                    <i class="fas fa-check-double"></i>
+                    Mark All as Read
+                </button>
+
+            </section>
+
+            <section class="notifications-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Recent Notifications</h2>
+                        <p>Your latest attendance and academic updates.</p>
+                    </div>
+
+                    <select id="notificationFilter">
+
+                        <option value="all">All Notifications</option>
+                        <option value="unread">Unread</option>
+                        <option value="attendance">Attendance</option>
+                        <option value="general">General</option>
+
+                    </select>
+
+                </div>
+
+                <div class="notification-list">
+
+                    <div class="notification-item unread attendance-notification"
+                        data-type="attendance">
+
+                        <div class="notification-icon warning">
+                            <i class="fas fa-triangle-exclamation"></i>
+                        </div>
+
+                        <div class="notification-content">
+
+                            <div class="notification-title">
+                                <h3>Attendance Warning</h3>
+                                <span class="unread-dot"></span>
+                            </div>
+
+                            <p>
+                                Your attendance in COMP 214 has dropped to 74%.
+                                The minimum required attendance is 80%.
+                            </p>
+
+                            <span class="notification-time">
+                                <i class="fas fa-clock"></i>
+                                Today, 9:30 AM
+                            </span>
+
+                        </div>
+
+                        <button class="read-button" title="Mark as read">
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="notification-item unread attendance-notification"
+                        data-type="attendance">
+
+                        <div class="notification-icon success">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+
+                        <div class="notification-content">
+
+                            <div class="notification-title">
+                                <h3>Attendance Updated</h3>
+                                <span class="unread-dot"></span>
+                            </div>
+
+                            <p>
+                                Your attendance record for COMP 113 has been updated.
+                                Your current attendance is 92%.
+                            </p>
+
+                            <span class="notification-time">
+                                <i class="fas fa-clock"></i>
+                                Yesterday, 4:15 PM
+                            </span>
+
+                        </div>
+
+                        <button class="read-button" title="Mark as read">
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="notification-item unread general-notification"
+                        data-type="general">
+
+                        <div class="notification-icon info">
+                            <i class="fas fa-info"></i>
+                        </div>
+
+                        <div class="notification-content">
+
+                            <div class="notification-title">
+                                <h3>Exam Card Requirement</h3>
+                                <span class="unread-dot"></span>
+                            </div>
+
+                            <p>
+                                Remember that you need at least 80% attendance
+                                to qualify for an exam card.
+                            </p>
+
+                            <span class="notification-time">
+                                <i class="fas fa-clock"></i>
+                                2 days ago
+                            </span>
+
+                        </div>
+
+                        <button class="read-button" title="Mark as read">
+                            <i class="fas fa-check"></i>
+                        </button>
+
+                    </div>
+
+                    <div class="notification-item general-notification"
+                        data-type="general">
+
+                        <div class="notification-icon neutral">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+
+                        <div class="notification-content">
+
+                            <div class="notification-title">
+                                <h3>Welcome to the Semester</h3>
+                            </div>
+
+                            <p>
+                                Your registered units and attendance tracking
+                                have been successfully activated.
+                            </p>
+
+                            <span class="notification-time">
+                                <i class="fas fa-clock"></i>
+                                1 week ago
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="empty-state" id="emptyState">
+
+                    <i class="fas fa-bell-slash"></i>
+
+                    <h3>No Notifications</h3>
+
+                    <p>
+                        There are no notifications matching your selection.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="logout.js"></script>
+    <script src="stdnotifications.js"></script>
+    <script src="../student-auth.js"></script>
+
+</body>
+
+</html>
